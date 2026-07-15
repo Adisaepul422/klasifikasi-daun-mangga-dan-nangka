@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klasifikasi Daun Mangga & Nangka | Xception</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="hero-bg d-flex align-items-center justify-content-center py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 col-md-9">
+
+        <div class="text-center text-white mb-4">
+          <i class="bi bi-flower3" style="font-size:2.8rem;"></i>
+          <h1 class="fw-bold mt-2 mb-1">Klasifikasi Daun Mangga & Nangka</h1>
+          <p class="mb-0 opacity-75">Transfer Learning Xception &middot; Powered by Flask</p>
+        </div>
+
+        <div class="card shadow-lg border-0 rounded-4 glass-card">
+          <div class="card-body p-4 p-md-5">
+
+            <!-- Form Upload -->
+            <form id="uploadForm">
+              <div class="mb-3">
+                <label for="fileInput" class="form-label fw-semibold">
+                  <i class="bi bi-upload"></i> Pilih Gambar Daun
+                </label>
+                <input class="form-control form-control-lg" type="file" id="fileInput"
+                       name="file" accept="image/png, image/jpeg, image/jpg" required>
+                <div class="form-text">Format didukung: JPG, JPEG, PNG (maks. 5MB)</div>
+              </div>
+
+              <!-- Preview -->
+              <div class="text-center mb-3" id="previewContainer" style="display:none;">
+                <img id="imagePreview" src="#" alt="Preview gambar"
+                     class="img-fluid rounded-3 shadow-sm preview-img">
+              </div>
+
+              <div class="d-grid">
+                <button type="submit" class="btn btn-lg btn-gradient" id="predictBtn">
+                  <span id="btnText"><i class="bi bi-magic"></i> Prediksi Sekarang</span>
+                  <span id="btnSpinner" class="spinner-border spinner-border-sm ms-2" style="display:none;"></span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Hasil Prediksi -->
+            <div id="resultBox" class="mt-4" style="display:none;"></div>
+
+            <!-- Error -->
+            <div id="errorBox" class="alert alert-danger mt-4" style="display:none;"></div>
+
+          </div>
+        </div>
+
+        <p class="text-center text-white-50 mt-4 small mb-0">
+          Model: Xception (ImageNet) + Custom Head &middot; Input 299x299
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

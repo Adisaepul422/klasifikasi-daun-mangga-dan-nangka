@@ -1,0 +1,89 @@
+/* ================================================================
+   style.css
+   Tampilan gradient background + glass card untuk halaman klasifikasi
+   ================================================================ */
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.hero-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e5631 0%, #4caf50 45%, #ffb300 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+}
+
+.btn-gradient {
+  background: linear-gradient(90deg, #2e7d32, #ff9800);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+  color: #fff;
+}
+
+.btn-gradient:active {
+  transform: translateY(0);
+}
+
+.preview-img {
+  max-height: 320px;
+  object-fit: cover;
+  border: 3px solid #eee;
+}
+
+#resultBox .result-card {
+  border-radius: 14px;
+  padding: 1.5rem;
+  color: #fff;
+}
+
+#resultBox .result-card.mango {
+  background: linear-gradient(135deg, #ff9800, #f57c00);
+}
+
+#resultBox .result-card.jackfruit {
+  background: linear-gradient(135deg, #2e7d32, #1b5e20);
+}
+
+.confidence-bar {
+  height: 10px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.3);
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.confidence-bar-fill {
+  height: 100%;
+  background: #fff;
+  transition: width 0.6s ease;
+}
+
+.prob-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
